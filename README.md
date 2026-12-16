@@ -7,8 +7,11 @@ Two audiences, one page each:
 
 | Page | Audience | Job |
 | --- | --- | --- |
-| `index.html` | Prospective sales reps | Show the culture, get them to reach out |
-| `homeowners.html` | California homeowners | Explain who we are, NEM 3.0, batteries and financing |
+| `index.html` | California homeowners | Explain who we are, NEM 3.0, batteries and financing |
+| `careers.html` | Prospective sales reps | Show the culture, get them to reach out |
+
+The homeowner guide is the home page (`switchpowerco.com/`). `homeowners.html` is kept only as
+a redirect to `/` so old links still work; the recruiting page lives at `/careers.html`.
 
 Static HTML, CSS and one small JS file. No build step, no dependencies, no framework.
 
@@ -30,7 +33,7 @@ These are the placeholders left in the code. Search for `TODO` to find them all 
       for systems placed in service after 31 Dec 2025, so cash and loan purchases get **no**
       federal credit. Section 48E still applies to third-party-owned systems (lease, PPA,
       prepaid lease) through end of 2027. This is stated in the financing table and in a
-      callout on `homeowners.html`. **Have Continuum confirm before you lean on it commercially.**
+      callout on the homeowner page (`index.html`). **Have Continuum confirm before you lean on it commercially.**
 - [ ] **Contractor licence line**, if your role requires one to be displayed. Placeholder is in
       the homeowners page footer block.
 
@@ -46,7 +49,7 @@ These are the placeholders left in the code. Search for `TODO` to find them all 
       Their positioning line is "Take Back Your Power." None of it is used on this site —
       Switch keeps its own identity — but it is recorded here in case co-branded material
       is ever needed.
-- [ ] **Your weekly ritual** in the "What a week looks like" section on `index.html` — team
+- [ ] **Your weekly ritual** in the "What a week looks like" section on `careers.html` — team
       dinner, competition, awards night, whatever you actually do.
 - [ ] **Comp structure and promotion criteria.** The site deliberately points reps to a
       conversation rather than publishing figures. If you want numbers on the page, get them
@@ -179,7 +182,7 @@ a specific customer's bill, not on a public page.
 
 ## The power flow panel
 
-`flow.js` draws the app-style power flow in the battery section of `homeowners.html`: four
+`flow.js` draws the app-style power flow in the battery section of `index.html` (the homeowner page): four
 nodes (solar, grid, home, battery) with each node's kW inside it, dots streaming along a bus,
 a midday / evening-peak control, and the brand's switch component to turn the grid off.
 
@@ -275,8 +278,9 @@ records alone.
 ## Structure
 
 ```
-index.html        Recruiting page
-homeowners.html   Homeowner guide
+index.html        Homeowner guide (the home page)
+careers.html      Recruiting page
+homeowners.html   Redirect to / for old links
 styles.css        All styles, one file
 main.js           The hero switch, and the footer year
 assets/
@@ -297,5 +301,5 @@ that echoes the dot on the *i*. If you add more of it, it stops meaning anything
 
 One typeface, Figtree, worked across weights rather than paired with a display face.
 
-The hero switch on `index.html` is the one interactive moment on the site. It is a real
+The hero switch on `careers.html` is the one interactive moment on the site. It is a real
 `role="switch"` button, keyboard operable, and it respects `prefers-reduced-motion`.
